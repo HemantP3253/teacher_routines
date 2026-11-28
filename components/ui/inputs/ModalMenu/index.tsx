@@ -83,8 +83,8 @@ const ModalMenu = <T,>({
     [onItemSelect, setModalVisible],
   );
 
-  const renderItem = useCallback(
-    ({ item }: { item: T }) => {
+  const renderItem = useCallback<ListRenderItem<T>>(
+    ({ item }) => {
       const id = getId(item);
       const isSelected = id === selectedId;
 
