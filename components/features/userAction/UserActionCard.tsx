@@ -144,27 +144,27 @@ const UserActionCard = ({
   );
 };
 
-const styles = StyleSheet.create((theme) => ({
+const styles = StyleSheet.create(({ spacing, colors, radius }) => ({
   actionButtonsContainer: {
     flexDirection: "row",
-    padding: theme.spacing.sm,
-    gap: theme.spacing.sm,
+    padding: spacing.sm,
+    gap: spacing.sm,
     alignItems: "center",
   },
   iconInfoContainer: {
     flexDirection: "row",
     alignItems: "center",
-    padding: theme.spacing.xs,
-    gap: theme.spacing.xs,
+    padding: spacing.xs,
+    gap: spacing.xs,
   },
 
   cardContainer: {
     borderWidth: 1,
-    padding: theme.spacing.xs,
-    margin: theme.spacing.xs,
+    padding: spacing.xs,
+    margin: spacing.xs,
     flexDirection: "row",
-    borderRadius: theme.radius.xl,
-    borderColor: theme.colors.border,
+    borderRadius: radius.xl,
+    borderColor: colors.border,
     justifyContent: "space-between",
   },
   leftColumn: {
@@ -176,16 +176,16 @@ const styles = StyleSheet.create((theme) => ({
     justifyContent: "center",
   },
   headerWrapper: {
-    padding: theme.spacing.xs,
-    gap: theme.spacing.xs,
+    padding: spacing.xs,
+    gap: spacing.xs,
   },
   nameRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: theme.spacing.xs,
+    gap: spacing.xs,
   },
   username: {
-    color: theme.colors.secondary,
+    color: colors.secondary,
   },
 }));
 
