@@ -114,6 +114,27 @@ const ModalMenu = <T,>({
     [getId, selectedId, handleSelect, getLabel, getSublabel],
   );
 
+  const resolvedRenderItem = useCallback<ListRenderItem<T>>(
+    (info) => {
+      if (renderOption) {
+        return (
+          <CustomPressable
+            inline
+            onPress={() => handleSelect(info.item)}
+            style={styles.menuItemContainer}
+          >
+            <View pointerEvents="none" style={styles.customOptionWrapper}>
+              {renderOption(info)}
+            </View>
+          </CustomPressable>
+        );
+      }
+
+      return renderItem(info);
+    },
+    [renderOption, renderItem, handleSelect],
+  );
+
   const listEmpty = useMemo(() => {
     const message =
       filteredResults.length === 0 && addSearchBar && searchText
@@ -176,7 +197,7 @@ const ModalMenu = <T,>({
           keyExtractor={(item) => getId(item)}
           ListHeaderComponent={listHeader}
           contentContainerStyle={styles.menuList}
-          renderItem={renderOption ?? renderItem}
+          renderItem={resolvedRenderItem}
           ListEmptyComponent={listEmpty}
           ListFooterComponent={listFooter}
         />
@@ -194,6 +215,7 @@ const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
     borderColor: colors.border,
   },
   selectedItem: { borderWidth: 1, borderColor: colors.primary },
+  customOptionWrapper: { width: "100%" },
   menuItemContainer: {
     width: "100%",
     alignItems: "stretch",
