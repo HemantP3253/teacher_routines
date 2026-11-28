@@ -73,6 +73,16 @@ const ModalMenu = <T,>({
     [addSearchBar, data.length, searchText, colors.surfaceElevated],
   );
 
+  const handleSelect = useCallback(
+    (item: T) => {
+      setModalVisible(false);
+      requestAnimationFrame(() => {
+        onItemSelect?.(item);
+      });
+    },
+    [onItemSelect, setModalVisible],
+  );
+
   const renderItem = useCallback(
     ({ item }: { item: T }) => {
       const id = getId(item);
@@ -81,12 +91,7 @@ const ModalMenu = <T,>({
       return (
         <CustomPressable
           inline
-          onPress={() => {
-            setModalVisible(false);
-            requestAnimationFrame(() => {
-              onItemSelect?.(item);
-            });
-          }}
+          onPress={() => handleSelect(item)}
           style={styles.menuItemContainer}
         >
           <AppLinearGradient
@@ -106,7 +111,7 @@ const ModalMenu = <T,>({
         </CustomPressable>
       );
     },
-    [getId, selectedId, onItemSelect, getLabel, getSublabel, setModalVisible],
+    [getId, selectedId, handleSelect, getLabel, getSublabel],
   );
 
   const listEmpty = useMemo(() => {
