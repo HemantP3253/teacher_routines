@@ -208,7 +208,8 @@ const ModalMenu = <T,>({
 
 const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
   rootContainer: {
-    width: "100%",
+    width: "95%",
+    maxHeight: "90%",
     borderRadius: radius.xl,
     overflow: "hidden",
     borderWidth: 1,
