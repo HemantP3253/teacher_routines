@@ -57,6 +57,7 @@ const AlertDialog = ({
             padding: 8,
             paddingHorizontal: 16,
             paddingTop: 16,
+            flexWrap: "wrap",
           }}
         >
           {title}
@@ -69,7 +70,7 @@ const AlertDialog = ({
             fontSize: 14,
             padding: 8,
             paddingHorizontal: 16,
-            textAlign: "justify",
+            flexWrap: "wrap",
           }}
         >
           {description}
