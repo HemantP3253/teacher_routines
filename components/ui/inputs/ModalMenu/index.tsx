@@ -1,7 +1,12 @@
 import { MenuProps } from "@/types/common";
 import { sortByLabel } from "@/utils/sortUtils";
 import { useCallback, useMemo, useState } from "react";
-import { FlatList, ListRenderItem, View } from "react-native";
+import {
+  FlatList,
+  ListRenderItem,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { CustomModal } from "../../overlays";
 import { CustomModalProps } from "../../overlays/CustomModal";
@@ -39,6 +44,7 @@ const ModalMenu = <T,>({
   renderOption,
   ...props
 }: ModalMenuProps<T>) => {
+  const { height, width } = useWindowDimensions();
   const [searchText, setSearchText] = useState<string>("");
 
   const { theme } = useUnistyles();
@@ -186,7 +192,13 @@ const ModalMenu = <T,>({
         if (!isVisible) setModalVisible(false);
       }}
     >
-      <AppLinearGradient type="background" style={styles.rootContainer}>
+      <AppLinearGradient
+        type="background"
+        style={[
+          styles.rootContainer,
+          { maxHeight: height * 0.8, width: width * 0.95 },
+        ]}
+      >
         <AppLinearGradient type="surface">
           <CustomText type="text" style={styles.titleText}>
             {title}
@@ -208,8 +220,6 @@ const ModalMenu = <T,>({
 
 const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
   rootContainer: {
-    width: "95%",
-    maxHeight: "90%",
     borderRadius: radius.xl,
     overflow: "hidden",
     borderWidth: 1,
