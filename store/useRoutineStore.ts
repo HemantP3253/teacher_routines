@@ -33,7 +33,7 @@ interface RoutineState {
   trimActiveSubjectsInfo: (maxSubjects: number) => void;
   setActiveSubjectsInfo: (subjects: ActiveSubjectInfo[]) => void;
   upsertActiveSubjectInfo: (subjectInfo: ActiveSubjectInfo) => void;
-  removeActiveSubjectInfo: (index: number) => void;
+  removeActiveSubjectInfo: (subjectId: string) => void;
   reorderActiveSubjectInfo: (reorderedSubjects: ActiveSubjectInfo[]) => void;
 
   /**
@@ -109,10 +109,10 @@ export const useRoutineStore = create<RoutineState>((set, get) => ({
         activeSubjectsInfo: [...state.activeSubjectsInfo, newInfo],
       };
     }),
-  removeActiveSubjectInfo: (index) =>
+  removeActiveSubjectInfo: (subjectId) =>
     set((state) => ({
       activeSubjectsInfo: state.activeSubjectsInfo.filter(
-        (subject) => subject.index !== index,
+        (info) => info.subjectId !== subjectId,
       ),
     })),
   reorderActiveSubjectInfo: (reorderedSubjects) =>
