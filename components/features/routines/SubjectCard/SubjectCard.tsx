@@ -2,6 +2,7 @@ import { AssignmentIcon } from "@/assets/icons";
 import { AppLinearGradient, CustomText } from "@/components/ui";
 import { CurriculumSubject } from "@/types/academic";
 import { calculateFullPeriodTime } from "@/utils/dateUtils";
+import { memo } from "react";
 import { View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
@@ -114,4 +115,4 @@ const styles = StyleSheet.create((theme) => ({
   },
 }));
 
-export default SubjectCard;
+export default memo(SubjectCard);
