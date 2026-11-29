@@ -147,9 +147,7 @@ const Routines = () => {
         data={approvedProfiles}
         modalVisible={activeModalState.type === "assign"}
         setModalVisible={(visible) => {
-          if (!visible) {
-            closeModal();
-          }
+          if (!visible) closeModal();
         }}
         listProps={{
           windowSize: 5,
