@@ -98,7 +98,7 @@ export const useRoutineStore = create<RoutineState>((set, get) => ({
       if (exists) {
         return {
           activeSubjectsInfo: state.activeSubjectsInfo.map((subject) =>
-            subject.index === newInfo.index
+            subject.subjectId === newInfo.subjectId
               ? { ...subject, ...newInfo }
               : subject,
           ),
