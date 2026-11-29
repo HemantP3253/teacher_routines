@@ -65,10 +65,21 @@ export const toIsoString = (
 export const formatElectiveTitle = (text?: string): string => {
   if (!text) return "Elective";
 
-  return text
+  const match = text.match(/(electives?.*)$/i);
+  const cleanSlug = match ? match[1] : text;
+
+  const parts = cleanSlug
     .trim()
     .split("_")
     .filter(Boolean)
-    .map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
-    .join(" ");
+    .map(
+      (word) => `${word.charAt(0).toUpperCase()}${word.slice(1).toLowerCase()}`,
+    );
+
+  // Turn ["Electives", "4", "5"] into "Electives 4 & 5"
+  if (parts[0] === "Electives" && parts.length > 2) {
+    return `${parts[0]} ${parts.slice(1).join(" & ")}`;
+  }
+
+  return parts.join(" ");
 };
