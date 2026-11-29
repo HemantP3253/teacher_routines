@@ -113,9 +113,11 @@ export const getSubjects = (
     .find((branch) => branch.id === branchId)
     ?.levels?.find((academicLevel) => academicLevel.id === academicLevelId);
 
-  if (!commonLevel || !branchLevel) return [];
+  if (!branchLevel) return [];
 
-  return [...commonLevel.subjects, ...branchLevel.subjects];
+  return commonLevel
+    ? [...commonLevel.subjects, ...branchLevel.subjects]
+    : [...branchLevel.subjects];
 };
 
 export const getAllDegreeNames = (): UniversityProgram[] => {
