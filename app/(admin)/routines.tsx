@@ -93,6 +93,7 @@ const Routines = () => {
   const [activeModalState, setActiveModalState] = useState<ActiveModalState>({
     type: "none",
   });
+  const closeModal = () => setActiveModalState({ type: "none" });
 
   const { approvedProfiles, approvedTeacherMap } = useMemo(() => {
     const list: LocalProfilesData[] = [];
@@ -335,9 +336,7 @@ const Routines = () => {
       <AlertDialog
         visible={activeModalState.type === "error"}
         setVisible={(visible) => {
-          if (!visible) {
-            setActiveModalState({ type: "none" });
-          }
+          if (!visible) closeModal();
         }}
         title={
           activeModalState.type === "error" ? activeModalState.error.title : ""
@@ -347,8 +346,8 @@ const Routines = () => {
             ? activeModalState.error.description
             : ""
         }
-        onClose={() => setActiveModalState({ type: "none" })}
-        onConfirm={() => setActiveModalState({ type: "none" })}
+        onClose={() => closeModal()}
+        onConfirm={() => closeModal()}
       />
       <ModalMenu
         title="Assign Teacher"
@@ -356,7 +355,7 @@ const Routines = () => {
         modalVisible={activeModalState.type === "assign"}
         setModalVisible={(visible) => {
           if (!visible) {
-            setActiveModalState({ type: "none" });
+            closeModal();
           }
         }}
         listProps={{
@@ -381,7 +380,7 @@ const Routines = () => {
           if (profile === null && activeModalState.type === "assign") {
             removeActiveSubjectInfo(activeModalState.subject.id);
           }
-          setActiveModalState({ type: "none" });
+          closeModal();
         }}
       />
     </AppLinearGradient>
