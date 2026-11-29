@@ -18,9 +18,10 @@ import { LocalProfilesData } from "@/types/localDbTypes";
 import { ActiveSubjectInfo } from "@/types/routines";
 import { changeTimeMode, minutesToHours } from "@/utils/dateUtils";
 import { getValidTeachingSlots } from "@/utils/routineUtils";
+import { formatElectiveTitle } from "@/utils/stringUtils";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FlatList, ListRenderItem, StatusBar } from "react-native";
-import { StyleSheet } from "react-native-unistyles";
+import { FlatList, ListRenderItem, StatusBar, View } from "react-native";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 type RoutineError = {
   title: string;
@@ -36,6 +37,26 @@ interface SlotInfo {
   startTime: string;
   duration: number;
 }
+
+type RoutineListItem =
+  | {
+      type: "required";
+      id: string;
+      subject: CurriculumSubject;
+      slotIndex: number;
+    }
+  | {
+      type: "elective";
+      id: string;
+      title: string;
+      subjects: { subject: CurriculumSubject; slotIndex: number }[];
+    };
+
+type ElectiveGroup = {
+  id: string;
+  title: string;
+  subjects: CurriculumSubject[];
+};
 
 type ActiveModalState =
   | { type: "none" }
@@ -57,6 +78,9 @@ const EmptyRoutineComponent = () => (
 );
 
 const Routines = () => {
+  const { theme } = useUnistyles();
+  const colors = theme.colors;
+
   const allProfiles = useProfileStore((state) => state.allProfiles);
   const statusMap = useProfileStore((state) => state.statusMap);
   const selectedProgram = useRoutineStore((state) => state.selectedProgram);
@@ -124,7 +148,7 @@ const Routines = () => {
 
   const maxSubjects = slotByIndexMap.size;
 
-  const subjectList: CurriculumSubject[] = useMemo(() => {
+  const rawSubjectsList: CurriculumSubject[] = useMemo(() => {
     if (!selectedProgram || !selectedAcademicLevel) return [];
 
     return getSubjects(
@@ -133,6 +157,50 @@ const Routines = () => {
       selectedAcademicLevel.id,
     );
   }, [selectedProgram, selectedBranch?.id, selectedAcademicLevel]);
+
+  const routineListItems = useMemo<RoutineListItem[]>(() => {
+    const requiredItems: Extract<RoutineListItem, { type: "required" }>[] = [];
+    const electiveMap = new Map<
+      string,
+      Extract<RoutineListItem, { type: "elective" }>
+    >();
+
+    let slotIndex = 0;
+
+    // Assign slotIndex to required subjects and group electives
+    const rawElectiveGroups = new Map<string, CurriculumSubject[]>();
+
+    for (const subject of rawSubjectsList) {
+      if (subject.type === "elective") {
+        const groupId = subject.elective_group || "elective";
+        const list = rawElectiveGroups.get(groupId) ?? [];
+        list.push(subject);
+        rawElectiveGroups.set(groupId, list);
+      } else {
+        requiredItems.push({
+          type: "required",
+          id: subject.id,
+          subject,
+          slotIndex: slotIndex++,
+        });
+      }
+    }
+
+    // Assign sequential slotIndex to each elective group's subjects
+    for (const [groupId, subjects] of rawElectiveGroups.entries()) {
+      electiveMap.set(groupId, {
+        type: "elective",
+        id: groupId,
+        title: formatElectiveTitle(groupId),
+        subjects: subjects.map((subject) => ({
+          subject,
+          slotIndex: slotIndex++,
+        })),
+      });
+    }
+
+    return [...requiredItems, ...electiveMap.values()];
+  }, [rawSubjectsList]);
 
   const getError = useCallback(
     ({ subjectId, index }: GetErrorParams = {}) => {
@@ -218,6 +286,47 @@ const Routines = () => {
     [slotByIndexMap, approvedTeacherMap, assignmentBySubjectIdMap, getError],
   );
 
+  const renderSubjectCardRow = useCallback(
+    ({ item }: { item: RoutineListItem }) => {
+      if (item.type === "required") {
+        return renderSubjectCard({ item: item.subject, index: item.slotIndex });
+      }
+
+      return (
+        <View
+          style={{
+            marginHorizontal: 12,
+            marginVertical: 6,
+            paddingVertical: 8,
+            borderWidth: 1,
+            borderRadius: 12,
+            borderColor: colors.border,
+          }}
+        >
+          <CustomText
+            style={{
+              fontWeight: "600",
+              fontSize: 15,
+              paddingHorizontal: 12,
+              marginBottom: 4,
+            }}
+            type="text"
+          >
+            {item.title}
+          </CustomText>
+          <View style={{ paddingLeft: 12 }}>
+            {item.subjects.map(({ subject, slotIndex }) => (
+              <View key={subject.id}>
+                {renderSubjectCard({ item: subject, index: slotIndex })}
+              </View>
+            ))}
+          </View>
+        </View>
+      );
+    },
+    [renderSubjectCard, colors.border],
+  );
+
   const selectedTeacherId =
     activeModalState.type === "assign"
       ? assignmentBySubjectIdMap.get(activeModalState.subject.id)?.teacherId
@@ -247,7 +356,7 @@ const Routines = () => {
   return (
     <AppLinearGradient style={StyleSheet.absoluteFillObject}>
       <FlatList
-        data={subjectList}
+        data={routineListItems}
         extraData={activeSubjectsInfo}
         style={{
           flex: 1,
@@ -256,7 +365,7 @@ const Routines = () => {
         }}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={RoutinesHeader}
-        renderItem={renderSubjectCard}
+        renderItem={renderSubjectCardRow}
         ListEmptyComponent={EmptyRoutineComponent}
         ListFooterComponent={RoutinesFooter}
         ListFooterComponentStyle={{ marginBottom: 128 }}
