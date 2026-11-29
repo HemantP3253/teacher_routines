@@ -248,6 +248,7 @@ const Routines = () => {
 
       return (
         <SubjectCard
+          key={item.id}
           subject={item}
           durationInfo={durationInfo}
           teacherInfo={teacherInfo}
@@ -281,11 +282,9 @@ const Routines = () => {
             {item.title}
           </CustomText>
           <View style={styles.electiveSubjects}>
-            {item.subjects.map(({ subject, slotIndex }) => (
-              <View key={subject.id}>
-                {renderSubjectCard({ item: subject, index: slotIndex })}
-              </View>
-            ))}
+            {item.subjects.map(({ subject, slotIndex }) =>
+              renderSubjectCard({ item: subject, index: slotIndex }),
+            )}
           </View>
         </View>
       );
@@ -325,7 +324,7 @@ const Routines = () => {
         data={routineListItems}
         extraData={activeSubjectsInfo}
         style={styles.subjectList}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => `${item.type}-${item.id}`}
         ListHeaderComponent={RoutinesHeader}
         renderItem={renderSubjectCardRow}
         ListEmptyComponent={EmptyRoutineComponent}
