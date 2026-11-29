@@ -21,7 +21,7 @@ import { getValidTeachingSlots } from "@/utils/routineUtils";
 import { formatElectiveTitle } from "@/utils/stringUtils";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FlatList, ListRenderItem, StatusBar, View } from "react-native";
-import { StyleSheet, useUnistyles } from "react-native-unistyles";
+import { StyleSheet } from "react-native-unistyles";
 
 type RoutineError = {
   title: string;
@@ -58,23 +58,12 @@ type ActiveModalState =
   | { type: "assign"; subject: CurriculumSubject; index: number };
 
 const EmptyRoutineComponent = () => (
-  <CustomText
-    style={{
-      fontWeight: "600",
-      fontSize: 16,
-      padding: 4,
-      marginHorizontal: 8,
-    }}
-    type="text"
-  >
+  <CustomText style={styles.emptyRoutineText} type="text">
     Please select program details.
   </CustomText>
 );
 
 const Routines = () => {
-  const { theme } = useUnistyles();
-  const colors = theme.colors;
-
   const allProfiles = useProfileStore((state) => state.allProfiles);
   const statusMap = useProfileStore((state) => state.statusMap);
   const selectedProgram = useRoutineStore((state) => state.selectedProgram);
@@ -287,28 +276,11 @@ const Routines = () => {
       }
 
       return (
-        <View
-          style={{
-            marginHorizontal: 12,
-            marginVertical: 6,
-            paddingVertical: 8,
-            borderWidth: 1,
-            borderRadius: 12,
-            borderColor: colors.border,
-          }}
-        >
-          <CustomText
-            style={{
-              fontWeight: "600",
-              fontSize: 15,
-              paddingHorizontal: 12,
-              marginBottom: 4,
-            }}
-            type="text"
-          >
+        <View style={styles.electiveSubjectsContainer}>
+          <CustomText style={styles.electiveTitle} type="text">
             {item.title}
           </CustomText>
-          <View style={{ paddingLeft: 12 }}>
+          <View style={styles.electiveSubjects}>
             {item.subjects.map(({ subject, slotIndex }) => (
               <View key={subject.id}>
                 {renderSubjectCard({ item: subject, index: slotIndex })}
@@ -318,7 +290,7 @@ const Routines = () => {
         </View>
       );
     },
-    [renderSubjectCard, colors.border],
+    [renderSubjectCard],
   );
 
   const selectedTeacherId =
@@ -352,17 +324,13 @@ const Routines = () => {
       <FlatList
         data={routineListItems}
         extraData={activeSubjectsInfo}
-        style={{
-          flex: 1,
-          backgroundColor: "transparent",
-          paddingTop: StatusBar.currentHeight,
-        }}
+        style={styles.subjectList}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={RoutinesHeader}
         renderItem={renderSubjectCardRow}
         ListEmptyComponent={EmptyRoutineComponent}
         ListFooterComponent={RoutinesFooter}
-        ListFooterComponentStyle={{ marginBottom: 128 }}
+        ListFooterComponentStyle={styles.listFooter}
       />
       <AlertDialog
         visible={activeModalState.type === "error"}
@@ -419,5 +387,35 @@ const Routines = () => {
     </AppLinearGradient>
   );
 };
+
+const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
+  emptyRoutineText: {
+    fontWeight: "600",
+    fontSize: 16,
+    padding: spacing.xs,
+    marginHorizontal: spacing.sm,
+  },
+  electiveSubjectsContainer: {
+    marginHorizontal: spacing.md,
+    marginVertical: spacing.sm,
+    paddingVertical: spacing.sm,
+    borderWidth: 1,
+    borderRadius: radius.lg,
+    borderColor: colors.border,
+  },
+  electiveTitle: {
+    fontWeight: "600",
+    fontSize: 15,
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.xs,
+  },
+  electiveSubjects: { paddingLeft: spacing.md },
+  subjectList: {
+    flex: 1,
+    backgroundColor: "transparent",
+    paddingTop: StatusBar.currentHeight,
+  },
+  listFooter: { marginBottom: 128 },
+}));
 
 export default Routines;
