@@ -36,7 +36,7 @@ const SubjectCard = ({
         style={styles.cardContainer}
       >
         {/* Left column container (Subject info container) */}
-        <View>
+        <View style={{ flex: 0.8 }}>
           {/* Subject Time */}
           <CustomText style={styles.timeContainer}>
             {!durationInfo
@@ -62,14 +62,17 @@ const SubjectCard = ({
         </View>
 
         {/* Icon for selecting teachers */}
-        <AssignmentIcon
-          height={32}
-          width={32}
-          fillItem={!!teacherInfo}
-          fill={colors.secondary}
-          style={styles.icon}
-          onPress={() => onAssignmentIconPress(subject.id)}
-        />
+        <View
+          style={{ flex: 0.2, alignItems: "center", justifyContent: "center" }}
+        >
+          <AssignmentIcon
+            height={32}
+            width={32}
+            fillItem={!!teacherInfo}
+            fill={colors.secondary}
+            onPress={() => onAssignmentIconPress(subject.id)}
+          />
+        </View>
       </AppLinearGradient>
     </View>
   );
@@ -77,8 +80,6 @@ const SubjectCard = ({
 
 const styles = StyleSheet.create((theme) => ({
   rootView: {
-    marginVertical: theme.spacing.xs,
-    marginHorizontal: theme.spacing.md,
     borderRadius: theme.radius.md,
     elevation: 2,
     shadowColor: theme.colors.border,
@@ -100,14 +101,17 @@ const styles = StyleSheet.create((theme) => ({
     fontSize: 16,
     color: theme.colors.primary,
   },
-  titleText: { fontWeight: "600", fontSize: 14, opacity: 0.9 },
+  titleText: {
+    fontWeight: "600",
+    fontSize: 14,
+    opacity: 0.9,
+  },
   codeText: { fontWeight: "400", fontSize: 14, opacity: 0.8 },
   teacherAssignedText: {
     fontSize: 12,
     color: theme.colors.primary,
     marginTop: 4,
   },
-  icon: { alignSelf: "center", margin: theme.spacing.lg },
 }));
 
 export default SubjectCard;
