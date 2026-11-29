@@ -325,6 +325,7 @@ const Routines = () => {
         extraData={activeSubjectsInfo}
         style={styles.subjectList}
         keyExtractor={(item) => `${item.type}-${item.id}`}
+        contentContainerStyle={{ gap: 8, padding: 8 }}
         ListHeaderComponent={RoutinesHeader}
         renderItem={renderSubjectCardRow}
         ListEmptyComponent={EmptyRoutineComponent}
@@ -395,8 +396,6 @@ const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
     marginHorizontal: spacing.sm,
   },
   electiveSubjectsContainer: {
-    marginHorizontal: spacing.md,
-    marginVertical: spacing.sm,
     paddingVertical: spacing.sm,
     borderWidth: 1,
     borderRadius: radius.lg,
@@ -408,7 +407,7 @@ const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
     paddingHorizontal: spacing.md,
     marginBottom: spacing.xs,
   },
-  electiveSubjects: { paddingLeft: spacing.md },
+  electiveSubjects: { paddingLeft: spacing.md, gap: spacing.sm },
   subjectList: {
     flex: 1,
     backgroundColor: "transparent",
