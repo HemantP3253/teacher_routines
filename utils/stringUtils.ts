@@ -61,3 +61,14 @@ export const toIsoString = (
   if (val instanceof Date) return val.toISOString();
   return null;
 };
+
+export const formatElectiveTitle = (text?: string): string => {
+  if (!text) return "Elective";
+
+  return text
+    .trim()
+    .split("_")
+    .filter(Boolean)
+    .map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
+    .join(" ");
+};
