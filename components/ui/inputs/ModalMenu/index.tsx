@@ -5,7 +5,7 @@ import {
   FlatList,
   ListRenderItem,
   useWindowDimensions,
-  View,
+  View
 } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { CustomModal } from "../../overlays";
@@ -65,19 +65,6 @@ const ModalMenu = <T,>({
         .includes(searchText.toLowerCase()),
     );
   }, [sortedData, searchText, getLabel]);
-
-  const listHeader = useMemo(
-    () =>
-      addSearchBar && data.length !== 0 ? (
-        <CustomTextInput
-          title="Type to Search"
-          value={searchText}
-          onChangeText={setSearchText}
-          blendColor={colors.surfaceElevated}
-        />
-      ) : null,
-    [addSearchBar, data.length, searchText, colors.surfaceElevated],
-  );
 
   const handleSelect = useCallback(
     (item: T) => {
@@ -149,41 +136,6 @@ const ModalMenu = <T,>({
     return <CustomText style={styles.emptyListText}>{message}</CustomText>;
   }, [filteredResults.length, searchText, addSearchBar]);
 
-  const listFooter = useMemo(
-    () => (
-      <View style={styles.footerButtonContainer}>
-        {buttonProperties.clearable && selectedItem !== null && (
-          <CustomPressable
-            noFill
-            style={styles.footerButton}
-            onPress={() => {
-              onItemSelect?.(null);
-              setModalVisible(false);
-            }}
-          >
-            <CustomText style={{ fontWeight: "600" }}>Clear</CustomText>
-          </CustomPressable>
-        )}
-        {buttonProperties.cancelable && (
-          <CustomPressable
-            noFill
-            style={[styles.footerButton, styles.cancelButton]}
-            onPress={() => setModalVisible(false)}
-          >
-            <CustomText style={{ fontWeight: "600" }}>Cancel</CustomText>
-          </CustomPressable>
-        )}
-      </View>
-    ),
-    [
-      buttonProperties.cancelable,
-      buttonProperties.clearable,
-      onItemSelect,
-      selectedItem,
-      setModalVisible,
-    ],
-  );
-
   return (
     <CustomModal
       modalVisible={modalVisible}
@@ -204,15 +156,44 @@ const ModalMenu = <T,>({
             {title}
           </CustomText>
         </AppLinearGradient>
+        {addSearchBar && data.length > 0 && (
+          <CustomTextInput
+            title="Type to Search"
+            value={searchText}
+            onChangeText={setSearchText}
+            blendColor={colors.surfaceElevated}
+          />
+        )}
         <FlatList
           data={filteredResults}
           keyExtractor={(item) => getId(item)}
-          ListHeaderComponent={listHeader}
           contentContainerStyle={styles.menuList}
           renderItem={resolvedRenderItem}
           ListEmptyComponent={listEmpty}
-          ListFooterComponent={listFooter}
         />
+        <View style={styles.footerButtonContainer}>
+          {buttonProperties.clearable && selectedItem !== null && (
+            <CustomPressable
+              noFill
+              style={styles.footerButton}
+              onPress={() => {
+                onItemSelect?.(null);
+                setModalVisible(false);
+              }}
+            >
+              <CustomText style={{ fontWeight: "600" }}>Clear</CustomText>
+            </CustomPressable>
+          )}
+          {buttonProperties.cancelable && (
+            <CustomPressable
+              noFill
+              style={[styles.footerButton, styles.cancelButton]}
+              onPress={() => setModalVisible(false)}
+            >
+              <CustomText style={{ fontWeight: "600" }}>Cancel</CustomText>
+            </CustomPressable>
+          )}
+        </View>
       </AppLinearGradient>
     </CustomModal>
   );
@@ -260,6 +241,7 @@ const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
     flexDirection: "row",
     justifyContent: "flex-end",
     alignItems: "center",
+    padding: spacing.sm,
   },
   cancelButton: { borderColor: colors.border },
   footerButton: {
