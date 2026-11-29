@@ -11,14 +11,6 @@ export const getColorByString = (str: string) => {
   return color;
 };
 
-export const formatDegreeData = (str: string) => {
-  str.replaceAll("FacultyOf", "");
-  const regexPattern = /[A-Z]/;
-  for (let i = 0; i < str.length; i++) {
-    str.match(regexPattern);
-  }
-};
-
 const TermMap: Record<number, string> = {
   1: "1st (First)",
   2: "2nd (Second)",
@@ -35,16 +27,6 @@ const TermMap: Record<number, string> = {
 export const termToFormattedString = (item?: number | string) => {
   if (item) return TermMap[typeof item === "string" ? Number(item) : item];
   return "Invalid";
-};
-
-export const termArrayToString = (item?: string[], term?: string) => {
-  let formattedItem: string[] = [""];
-  if (item) {
-    for (let i: number = 0; i < item.length; i++) {
-      formattedItem[i] = termToFormattedString(item[i]) + ` ${term}`;
-    }
-    return formattedItem;
-  } else return [];
 };
 
 export const pad = (item: number) => {
