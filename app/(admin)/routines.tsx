@@ -15,7 +15,7 @@ import { useProfileStore } from "@/store/useProfileStore";
 import { useRoutineStore } from "@/store/useRoutineStore";
 import { CurriculumSubject } from "@/types/academic";
 import { LocalProfilesData } from "@/types/localDbTypes";
-import { ActiveSubjectInfo } from "@/types/routines";
+import { ActiveSubjectInfo, RoutineListItem } from "@/types/routines";
 import { changeTimeMode, minutesToHours } from "@/utils/dateUtils";
 import { getValidTeachingSlots } from "@/utils/routineUtils";
 import { formatElectiveTitle } from "@/utils/stringUtils";
@@ -37,20 +37,6 @@ interface SlotInfo {
   startTime: string;
   duration: number;
 }
-
-type RoutineListItem =
-  | {
-      type: "required";
-      id: string;
-      subject: CurriculumSubject;
-      slotIndex: number;
-    }
-  | {
-      type: "elective";
-      id: string;
-      title: string;
-      subjects: { subject: CurriculumSubject; slotIndex: number }[];
-    };
 
 type ActiveModalState =
   | { type: "none" }

@@ -1,3 +1,5 @@
+import { CurriculumSubject } from "./academic";
+
 export type Days =
   | "Sunday"
   | "Monday"
@@ -14,6 +16,20 @@ export type ActiveSubjectInfo = {
 };
 
 export type MenuSteps = "Program" | "Branch" | "Academic Level";
+
+export type RoutineListItem =
+  | {
+      type: "required";
+      id: string;
+      subject: CurriculumSubject;
+      slotIndex: number;
+    }
+  | {
+      type: "elective";
+      id: string;
+      title: string;
+      subjects: { subject: CurriculumSubject; slotIndex: number }[];
+    };
 
 export interface RoutineMetadata {
   unitId: string | null;
