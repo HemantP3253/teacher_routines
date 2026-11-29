@@ -186,6 +186,28 @@ const Routines = () => {
     return [...requiredItems, ...electiveMap.values()];
   }, [rawSubjectsList]);
 
+  const subjectMetaByIdMap = useMemo(() => {
+    const map = new Map<
+      string,
+      { subject: CurriculumSubject; index: number }
+    >();
+
+    for (const row of routineListItems) {
+      if (row.type === "required") {
+        map.set(row.id, { subject: row.subject, index: row.slotIndex });
+      } else {
+        for (const entry of row.subjects) {
+          map.set(entry.subject.id, {
+            subject: entry.subject,
+            index: entry.slotIndex,
+          });
+        }
+      }
+    }
+
+    return map;
+  }, [routineListItems]);
+
   const getError = useCallback(
     ({ subjectId, index }: GetErrorParams = {}) => {
       if (!selectedBatchAndSection) {
@@ -229,6 +251,24 @@ const Routines = () => {
     ],
   );
 
+  const handleTeacherAssignment = useCallback(
+    (subjectId: string) => {
+      const meta = subjectMetaByIdMap.get(subjectId);
+      if (!meta) return;
+
+      const { subject, index } = meta;
+
+      const error = getError({ subjectId: subject.id, index });
+
+      setActiveModalState(
+        error !== null
+          ? { type: "error", error }
+          : { type: "assign", subject: subject, index },
+      );
+    },
+    [subjectMetaByIdMap, getError],
+  );
+
   // TODO: Change this to render using the actual subject index and display an error if the user tries to set user to a subject which isn't in the max subjects range. This is to be done when actually using draggable flatlist.
   const renderSubjectCard = useCallback(
     ({ item, index }: { item: CurriculumSubject; index: number }) => {
@@ -253,22 +293,16 @@ const Routines = () => {
           subject={item}
           durationInfo={durationInfo}
           teacherInfo={teacherInfo}
-          onAssignmentIconPress={() => {
-            const error = getError({ subjectId: item.id, index });
-            if (error !== null) {
-              setActiveModalState({ type: "error", error: error });
-            } else {
-              setActiveModalState({
-                type: "assign",
-                subject: item,
-                index,
-              });
-            }
-          }}
+          onAssignmentIconPress={handleTeacherAssignment}
         />
       );
     },
-    [slotByIndexMap, approvedTeacherMap, assignmentBySubjectIdMap, getError],
+    [
+      slotByIndexMap,
+      approvedTeacherMap,
+      assignmentBySubjectIdMap,
+      handleTeacherAssignment,
+    ],
   );
 
   const renderSubjectCardRow = useCallback(
