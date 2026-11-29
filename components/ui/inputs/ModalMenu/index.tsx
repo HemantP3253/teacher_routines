@@ -3,9 +3,10 @@ import { sortByLabel } from "@/utils/sortUtils";
 import { useCallback, useMemo, useState } from "react";
 import {
   FlatList,
+  FlatListProps,
   ListRenderItem,
   useWindowDimensions,
-  View
+  View,
 } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { CustomModal } from "../../overlays";
@@ -26,6 +27,9 @@ interface ModalMenuProps<T> extends MenuProps<T>, CustomModalProps {
     clearable?: boolean;
   };
   renderOption?: ListRenderItem<T>;
+  listProps?: Partial<
+    Omit<FlatListProps<T>, "data" | "renderItem" | "keyExtractor">
+  >;
 }
 
 const ModalMenu = <T,>({
@@ -42,6 +46,7 @@ const ModalMenu = <T,>({
   buttonProperties = { cancelable: true },
   addSearchBar = false,
   renderOption,
+  listProps,
   ...props
 }: ModalMenuProps<T>) => {
   const { height, width } = useWindowDimensions();
@@ -170,6 +175,7 @@ const ModalMenu = <T,>({
           contentContainerStyle={styles.menuList}
           renderItem={resolvedRenderItem}
           ListEmptyComponent={listEmpty}
+          {...listProps}
         />
         <View style={styles.footerButtonContainer}>
           {buttonProperties.clearable && selectedItem !== null && (
