@@ -52,12 +52,6 @@ type RoutineListItem =
       subjects: { subject: CurriculumSubject; slotIndex: number }[];
     };
 
-type ElectiveGroup = {
-  id: string;
-  title: string;
-  subjects: CurriculumSubject[];
-};
-
 type ActiveModalState =
   | { type: "none" }
   | { type: "error"; error: RoutineError }
