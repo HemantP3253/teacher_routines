@@ -19,15 +19,15 @@ type ActiveModalState =
   | { type: "error"; error: RoutineError }
   | { type: "assign"; subject: CurriculumSubject; index: number };
 
-interface GetErrorParams {
+type GetErrorParams = {
   subjectId?: string;
   index?: number;
-}
+};
 
-interface SlotInfo {
+type SlotInfo = {
   startTime: string;
   duration: number;
-}
+};
 
 const useRoutinesData = () => {
   const allProfiles = useProfileStore((state) => state.allProfiles);
