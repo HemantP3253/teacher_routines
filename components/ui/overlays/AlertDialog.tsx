@@ -1,6 +1,6 @@
 import React from "react";
 import { View } from "react-native";
-import { useUnistyles } from "react-native-unistyles";
+import { StyleSheet } from "react-native-unistyles";
 import { Spacer } from "../layout";
 import { CustomPressable, CustomText, CustomView } from "../primitives";
 import CustomModal from "./CustomModal";
@@ -34,67 +34,27 @@ const AlertDialog = ({
     if (onClose) onClose();
   };
 
-  const { theme } = useUnistyles();
-  const colors = theme.colors;
-
   return (
     <CustomModal
       animationType="fade"
       modalVisible={visible}
       setModalVisible={onClose ?? onConfirm}
     >
-      <CustomView
-        style={{
-          alignContent: "center",
-          width: "100%",
-          borderRadius: 16,
-        }}
-      >
-        <CustomText
-          style={{
-            fontSize: 18,
-            fontWeight: "800",
-            padding: 8,
-            paddingHorizontal: 16,
-            paddingTop: 16,
-            flexWrap: "wrap",
-          }}
-        >
-          {title}
-        </CustomText>
+      <CustomView style={styles.rootContainer}>
+        <CustomText style={styles.titleText}>{title}</CustomText>
 
-        <Spacer line={{ color: colors.accent }} />
+        <Spacer line={{ type: "accent" }} />
 
-        <CustomText
-          style={{
-            fontSize: 14,
-            padding: 8,
-            paddingHorizontal: 16,
-            flexWrap: "wrap",
-          }}
-        >
-          {description}
-        </CustomText>
+        <CustomText style={styles.descriptionText}>{description}</CustomText>
 
         <Spacer size={60} />
 
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "flex-end",
-            paddingBottom: 8,
-            paddingRight: 8,
-          }}
-        >
+        <View style={styles.actionButtonsContainer}>
           {cancelButton && (
             <CustomPressable
               noFill
               onPress={handleCancel}
-              style={{
-                width: "20%",
-                alignItems: "center",
-                borderColor: colors.secondary,
-              }}
+              style={[styles.actionButton, styles.cancelButton]}
             >
               <CustomText>Cancel</CustomText>
             </CustomPressable>
@@ -104,11 +64,7 @@ const AlertDialog = ({
             <CustomPressable
               noFill
               onPress={handleOk}
-              style={{
-                width: "20%",
-                alignItems: "center",
-                borderColor: colors.primary,
-              }}
+              style={[styles.actionButton, styles.okButton]}
             >
               <CustomText>OK</CustomText>
             </CustomPressable>
@@ -118,5 +74,42 @@ const AlertDialog = ({
     </CustomModal>
   );
 };
+
+const styles = StyleSheet.create(({ colors, spacing, radius, typography }) => ({
+  rootContainer: {
+    alignContent: "center",
+    width: "100%",
+    borderRadius: radius.xl,
+  },
+  titleText: {
+    ...typography.h3,
+    padding: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    flexWrap: "wrap",
+  },
+  descriptionText: {
+    ...typography.body,
+    padding: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    flexWrap: "wrap",
+  },
+  actionButtonsContainer: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    paddingBottom: 8,
+    paddingRight: 8,
+  },
+  actionButton: {
+    width: "20%",
+    alignItems: "center",
+  },
+  cancelButton: {
+    borderColor: colors.secondary,
+  },
+  okButton: {
+    borderColor: colors.primary,
+  },
+}));
 
 export default AlertDialog;
