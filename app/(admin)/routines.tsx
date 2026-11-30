@@ -138,8 +138,8 @@ const Routines = () => {
             ? activeModalState.error.description
             : ""
         }
-        onClose={() => closeModal()}
-        onConfirm={() => closeModal()}
+        onClose={closeModal}
+        onConfirm={closeModal}
       />
       <ModalMenu
         title="Assign Teacher"
