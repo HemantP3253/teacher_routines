@@ -47,11 +47,7 @@ const Checkbox = ({
         style={[
           style,
           styles.rootContainer,
-          {
-            backgroundColor: isChecked
-              ? colors.primaryContainer
-              : "transparent",
-          },
+          isChecked && styles.checkedContainer,
         ]}
       >
         <View style={styles.leftContainer}>
@@ -77,7 +73,7 @@ const Checkbox = ({
               <CustomText
                 style={[
                   styles.subLabelText,
-                  isChecked && { color: colors.onPrimaryContainer },
+                  isChecked && styles.checkedSublabelText,
                 ]}
               >
                 {subLabel}
@@ -92,14 +88,16 @@ const Checkbox = ({
 
 export default Checkbox;
 
-const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
+const styles = StyleSheet.create(({ colors, spacing, typography }) => ({
   rootContainer: {
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
     borderRadius: spacing.sm,
     flexDirection: "row",
     gap: spacing.xs,
+    backgroundColor: "transparent",
   },
+  checkedContainer: { backgroundColor: colors.primaryContainer },
   leftContainer: {
     alignItems: "center",
     justifyContent: "center",
@@ -114,9 +112,8 @@ const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
     justifyContent: "space-between",
   },
   labelText: {
-    fontSize: 16,
+    ...typography.body,
     flexShrink: 1,
-    fontWeight: "500",
     paddingRight: spacing.md,
     flexWrap: "wrap",
   },
@@ -131,4 +128,5 @@ const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
     lineHeight: 18,
     flexWrap: "wrap",
   },
+  checkedSublabelText: { color: colors.onPrimaryContainer },
 }));
