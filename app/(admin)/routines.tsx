@@ -14,15 +14,17 @@ import useRoutinesData from "@/hooks/useRoutinesData";
 import { CurriculumSubject } from "@/types/academic";
 import { LocalProfilesData } from "@/types/localDbTypes";
 import { RoutineListItem } from "@/types/routines";
-import { useCallback } from "react";
+import { memo, useCallback } from "react";
 import { FlatList, ListRenderItem, StatusBar, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
-const EmptyRoutineComponent = () => (
-  <CustomText style={styles.emptyRoutineText} type="text">
-    Please select program details.
-  </CustomText>
-);
+const EmptyRoutineComponent = memo(function EmptyRoutineComponent() {
+  return (
+    <CustomText style={styles.emptyRoutineText} type="text">
+      Please select program details.
+    </CustomText>
+  );
+});
 
 const Routines = () => {
   const {
