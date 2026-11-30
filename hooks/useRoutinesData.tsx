@@ -235,6 +235,23 @@ const useRoutinesData = () => {
     [subjectMetaByIdMap, getError],
   );
 
+  const onTeacherSelect = useCallback(
+    (profile: LocalProfilesData | null) => {
+      if (profile && activeModalState.type === "assign") {
+        upsertActiveSubjectInfo({
+          index: activeModalState.index,
+          subjectId: activeModalState.subject.id,
+          teacherId: profile.id,
+        });
+      }
+      if (profile === null && activeModalState.type === "assign") {
+        removeActiveSubjectInfo(activeModalState.subject.id);
+      }
+      closeModal();
+    },
+    [activeModalState, removeActiveSubjectInfo, upsertActiveSubjectInfo],
+  );
+
   useEffect(() => {
     if (selectedRoutineOption && activeSubjectsInfo.length > maxSubjects) {
       trimActiveSubjectsInfo(maxSubjects);
@@ -258,6 +275,7 @@ const useRoutinesData = () => {
     approvedProfiles,
     upsertActiveSubjectInfo,
     removeActiveSubjectInfo,
+    onTeacherSelect,
   };
 };
 

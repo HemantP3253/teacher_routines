@@ -35,8 +35,7 @@ const Routines = () => {
     routineListItems,
     closeModal,
     approvedProfiles,
-    upsertActiveSubjectInfo,
-    removeActiveSubjectInfo,
+    onTeacherSelect,
   } = useRoutinesData();
 
   // TODO: Change this to render using the actual subject index and display an error if the user tries to set user to a subject which isn't in the max subjects range. This is to be done when actually using draggable flatlist.
@@ -160,19 +159,7 @@ const Routines = () => {
         getId={(profile) => profile.id}
         getLabel={(profile) => profile.fullName}
         renderOption={renderUserOption}
-        onItemSelect={(profile) => {
-          if (profile && activeModalState.type === "assign") {
-            upsertActiveSubjectInfo({
-              index: activeModalState.index,
-              subjectId: activeModalState.subject.id,
-              teacherId: profile.id,
-            });
-          }
-          if (profile === null && activeModalState.type === "assign") {
-            removeActiveSubjectInfo(activeModalState.subject.id);
-          }
-          closeModal();
-        }}
+        onItemSelect={onTeacherSelect}
       />
     </AppLinearGradient>
   );
