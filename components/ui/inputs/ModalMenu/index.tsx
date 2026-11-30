@@ -187,7 +187,7 @@ const ModalMenu = <T,>({
                 setModalVisible(false);
               }}
             >
-              <CustomText style={{ fontWeight: "600" }}>Clear</CustomText>
+              <CustomText style={styles.actionButtonText}>Clear</CustomText>
             </CustomPressable>
           )}
           {buttonProperties.cancelable && (
@@ -196,7 +196,7 @@ const ModalMenu = <T,>({
               style={[styles.footerButton, styles.cancelButton]}
               onPress={() => setModalVisible(false)}
             >
-              <CustomText style={{ fontWeight: "600" }}>Cancel</CustomText>
+              <CustomText style={styles.actionButtonText}>Cancel</CustomText>
             </CustomPressable>
           )}
         </View>
@@ -255,6 +255,7 @@ const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
     alignItems: "center",
     maxWidth: "50%",
   },
+  actionButtonText: { fontWeight: "600" },
 }));
 
 export default ModalMenu;
