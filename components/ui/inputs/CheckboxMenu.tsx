@@ -146,7 +146,7 @@ const CheckboxMenu = <T,>({
           {data.length > 0 ? (
             <CustomPressable
               disabled={isSubmitDisabled}
-              style={isSubmitDisabled && { backgroundColor: colors.disabled }}
+              style={isSubmitDisabled && styles.disabledSubmitButton}
               onPress={() => onSubmit?.(selectedItems)}
             >
               <CustomText
@@ -214,6 +214,7 @@ const styles = StyleSheet.create(({ colors, spacing, radius, typography }) => ({
     gap: spacing.xs,
     flexShrink: 0,
   },
+  disabledSubmitButton: { backgroundColor: colors.disabled },
   submitText: {
     textAlign: "center",
     fontWeight: "bold",
