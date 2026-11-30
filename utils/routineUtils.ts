@@ -1,11 +1,14 @@
+import { CurriculumSubject } from "@/types/academic";
 import { LocalRoutinesData } from "@/types/localDbTypes";
 import {
   ActiveSubjectInfo,
+  RoutineListItem,
   RoutineMetadata,
   RoutineOption,
 } from "@/types/routines";
 import { randomUUID } from "expo-crypto";
 import { changeTimeMode, hoursToMinutes, minutesToHours } from "./dateUtils";
+import { formatElectiveTitle } from "./stringUtils";
 
 interface GenerateRoutinesArrayParams {
   routineOption: RoutineOption;
@@ -178,4 +181,50 @@ export const generateRoutinesArray = ({
       } as Partial<LocalRoutinesData>;
     })
     .filter((item): item is Partial<LocalRoutinesData> => item !== null);
+};
+
+export const separateSubjectsByType = (
+  rawSubjectsList: CurriculumSubject[],
+): RoutineListItem[] => {
+  const requiredItems: Extract<RoutineListItem, { type: "required" }>[] = [];
+  const electiveMap = new Map<
+    string,
+    Extract<RoutineListItem, { type: "elective" }>
+  >();
+
+  let slotIndex = 0;
+
+  // Assign slotIndex to required subjects and group electives
+  const rawElectiveGroups = new Map<string, CurriculumSubject[]>();
+
+  for (const subject of rawSubjectsList) {
+    if (subject.type === "elective") {
+      const groupId = subject.elective_group || "elective";
+      const list = rawElectiveGroups.get(groupId) ?? [];
+      list.push(subject);
+      rawElectiveGroups.set(groupId, list);
+    } else {
+      requiredItems.push({
+        type: "required",
+        id: subject.id,
+        subject,
+        slotIndex: slotIndex++,
+      });
+    }
+  }
+
+  // Assign sequential slotIndex to each elective group's subjects
+  for (const [groupId, subjects] of rawElectiveGroups.entries()) {
+    electiveMap.set(groupId, {
+      type: "elective",
+      id: groupId,
+      title: formatElectiveTitle(groupId),
+      subjects: subjects.map((subject) => ({
+        subject,
+        slotIndex: slotIndex++,
+      })),
+    });
+  }
+
+  return [...requiredItems, ...electiveMap.values()];
 };

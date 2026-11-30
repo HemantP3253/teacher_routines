@@ -5,8 +5,10 @@ import { CurriculumSubject } from "@/types/academic";
 import { LocalProfilesData } from "@/types/localDbTypes";
 import { ActiveSubjectInfo, RoutineListItem } from "@/types/routines";
 import { changeTimeMode, minutesToHours } from "@/utils/dateUtils";
-import { getValidTeachingSlots } from "@/utils/routineUtils";
-import { formatElectiveTitle } from "@/utils/stringUtils";
+import {
+  getValidTeachingSlots,
+  separateSubjectsByType,
+} from "@/utils/routineUtils";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 type RoutineError = {
@@ -112,47 +114,9 @@ const useRoutinesData = () => {
   }, [selectedProgram, selectedBranch?.id, selectedAcademicLevel]);
 
   const routineListItems = useMemo<RoutineListItem[]>(() => {
-    const requiredItems: Extract<RoutineListItem, { type: "required" }>[] = [];
-    const electiveMap = new Map<
-      string,
-      Extract<RoutineListItem, { type: "elective" }>
-    >();
+    if (!rawSubjectsList || rawSubjectsList.length === 0) return [];
 
-    let slotIndex = 0;
-
-    // Assign slotIndex to required subjects and group electives
-    const rawElectiveGroups = new Map<string, CurriculumSubject[]>();
-
-    for (const subject of rawSubjectsList) {
-      if (subject.type === "elective") {
-        const groupId = subject.elective_group || "elective";
-        const list = rawElectiveGroups.get(groupId) ?? [];
-        list.push(subject);
-        rawElectiveGroups.set(groupId, list);
-      } else {
-        requiredItems.push({
-          type: "required",
-          id: subject.id,
-          subject,
-          slotIndex: slotIndex++,
-        });
-      }
-    }
-
-    // Assign sequential slotIndex to each elective group's subjects
-    for (const [groupId, subjects] of rawElectiveGroups.entries()) {
-      electiveMap.set(groupId, {
-        type: "elective",
-        id: groupId,
-        title: formatElectiveTitle(groupId),
-        subjects: subjects.map((subject) => ({
-          subject,
-          slotIndex: slotIndex++,
-        })),
-      });
-    }
-
-    return [...requiredItems, ...electiveMap.values()];
+    return separateSubjectsByType(rawSubjectsList);
   }, [rawSubjectsList]);
 
   const subjectMetaByIdMap = useMemo(() => {
