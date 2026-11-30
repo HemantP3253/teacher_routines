@@ -35,10 +35,7 @@ const ModalMenuPressable = ({
       style={(state) => [
         state.pressed && styles.pressedContainer,
         styles.rootContainer,
-        selectedItem && {
-          backgroundColor: colors.primaryContainer,
-          borderColor: colors.primary,
-        },
+        selectedItem && styles.selectedContainer,
         typeof style === "function" ? style(state) : style,
       ]}
       {...props}
@@ -61,15 +58,7 @@ const ModalMenuPressable = ({
         />
 
         <CustomText
-          style={[
-            styles.itemText,
-            !selectedItem && {
-              color: colors.textSecondary,
-              opacity: 0.55,
-              fontWeight: "400",
-              fontStyle: "italic",
-            },
-          ]}
+          style={[styles.itemText, !selectedItem && styles.noSelectionText]}
         >
           {selectedItem || noSelectionDescription}
         </CustomText>
@@ -91,6 +80,10 @@ const styles = StyleSheet.create(({ colors, spacing, radius, typography }) => ({
     borderRadius: radius.lg,
   },
   pressedContainer: { transform: [{ scale: 0.98 }], opacity: 0.85 },
+  selectedContainer: {
+    backgroundColor: colors.primaryContainer,
+    borderColor: colors.primary,
+  },
   contentContainer: { flex: 1, paddingHorizontal: spacing.sm },
   titleText: {
     ...typography.caption,
@@ -104,7 +97,12 @@ const styles = StyleSheet.create(({ colors, spacing, radius, typography }) => ({
     flexWrap: "wrap",
     fontWeight: "700",
   },
-  selectedItemText: {},
+  noSelectionText: {
+    color: colors.textSecondary,
+    opacity: 0.55,
+    fontWeight: "400",
+    fontStyle: "italic",
+  },
 }));
 
 export default ModalMenuPressable;
