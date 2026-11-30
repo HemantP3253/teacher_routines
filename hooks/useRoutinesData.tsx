@@ -59,7 +59,10 @@ const useRoutinesData = () => {
   const [activeModalState, setActiveModalState] = useState<ActiveModalState>({
     type: "none",
   });
-  const closeModal = () => setActiveModalState({ type: "none" });
+  const closeModal = useCallback(
+    () => setActiveModalState({ type: "none" }),
+    [],
+  );
 
   const { approvedProfiles, approvedTeacherMap } = useMemo(() => {
     const list: LocalProfilesData[] = [];
@@ -253,7 +256,12 @@ const useRoutinesData = () => {
 
       closeModal();
     },
-    [activeModalState, removeActiveSubjectInfo, upsertActiveSubjectInfo],
+    [
+      activeModalState,
+      removeActiveSubjectInfo,
+      upsertActiveSubjectInfo,
+      closeModal,
+    ],
   );
 
   const selectedTeacherId =
