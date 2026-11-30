@@ -237,16 +237,20 @@ const useRoutinesData = () => {
 
   const onTeacherSelect = useCallback(
     (profile: LocalProfilesData | null) => {
-      if (profile && activeModalState.type === "assign") {
+      if (activeModalState.type !== "assign") {
+        return;
+      }
+
+      if (profile) {
         upsertActiveSubjectInfo({
           index: activeModalState.index,
           subjectId: activeModalState.subject.id,
           teacherId: profile.id,
         });
-      }
-      if (profile === null && activeModalState.type === "assign") {
+      } else {
         removeActiveSubjectInfo(activeModalState.subject.id);
       }
+
       closeModal();
     },
     [activeModalState, removeActiveSubjectInfo, upsertActiveSubjectInfo],
