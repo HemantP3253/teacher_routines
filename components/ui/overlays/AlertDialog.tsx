@@ -24,56 +24,45 @@ const AlertDialog = ({
   visible,
   onClose,
   onConfirm,
-}: AlertDialogProps) => {
-  const handleOk = () => {
-    if (onConfirm) onConfirm();
-    return;
-  };
+}: AlertDialogProps) => (
+  <CustomModal
+    animationType="fade"
+    modalVisible={visible}
+    setModalVisible={onClose ?? onConfirm}
+  >
+    <CustomView style={styles.rootContainer}>
+      <CustomText style={styles.titleText}>{title}</CustomText>
 
-  const handleCancel = () => {
-    if (onClose) onClose();
-  };
+      <Spacer line={{ type: "accent" }} />
 
-  return (
-    <CustomModal
-      animationType="fade"
-      modalVisible={visible}
-      setModalVisible={onClose ?? onConfirm}
-    >
-      <CustomView style={styles.rootContainer}>
-        <CustomText style={styles.titleText}>{title}</CustomText>
+      <CustomText style={styles.descriptionText}>{description}</CustomText>
 
-        <Spacer line={{ type: "accent" }} />
+      <Spacer size={60} />
 
-        <CustomText style={styles.descriptionText}>{description}</CustomText>
+      <View style={styles.actionButtonsContainer}>
+        {cancelButton && (
+          <CustomPressable
+            noFill
+            onPress={onConfirm}
+            style={[styles.actionButton, styles.cancelButton]}
+          >
+            <CustomText>Cancel</CustomText>
+          </CustomPressable>
+        )}
 
-        <Spacer size={60} />
-
-        <View style={styles.actionButtonsContainer}>
-          {cancelButton && (
-            <CustomPressable
-              noFill
-              onPress={handleCancel}
-              style={[styles.actionButton, styles.cancelButton]}
-            >
-              <CustomText>Cancel</CustomText>
-            </CustomPressable>
-          )}
-
-          {okButton && (
-            <CustomPressable
-              noFill
-              onPress={handleOk}
-              style={[styles.actionButton, styles.okButton]}
-            >
-              <CustomText>OK</CustomText>
-            </CustomPressable>
-          )}
-        </View>
-      </CustomView>
-    </CustomModal>
-  );
-};
+        {okButton && (
+          <CustomPressable
+            noFill
+            onPress={onConfirm}
+            style={[styles.actionButton, styles.okButton]}
+          >
+            <CustomText>OK</CustomText>
+          </CustomPressable>
+        )}
+      </View>
+    </CustomView>
+  </CustomModal>
+);
 
 const styles = StyleSheet.create(({ colors, spacing, radius, typography }) => ({
   rootContainer: {
