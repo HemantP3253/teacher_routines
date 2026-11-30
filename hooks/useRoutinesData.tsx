@@ -254,8 +254,6 @@ const useRoutinesData = () => {
     routineListItems,
     closeModal,
     approvedProfiles,
-    upsertActiveSubjectInfo,
-    removeActiveSubjectInfo,
     onTeacherSelect,
     selectedTeacherId,
   };
