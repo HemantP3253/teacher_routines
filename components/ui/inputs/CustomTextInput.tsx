@@ -1,6 +1,6 @@
 import { ErrorIcon, SuccessIcon } from "@/assets/icons";
 import { IconProperties } from "@/types/common";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { Pressable, Text, TextInput, TextInputProps, View } from "react-native";
 import Animated, {
   interpolate,
@@ -50,21 +50,11 @@ const CustomTextInput = ({
   const { theme } = useUnistyles();
   const colors = theme.colors;
 
-  const styles = useMemo(() => createStyles(colors), [colors]);
-
   const [focused, setFocused] = useState(false);
   const [passwordVisible, setPasswordVisible] = useState(false);
 
   const hasError = !!errorText && errorText !== "" && errorText !== "Success!";
   const hasSuccess = errorText === "Success!";
-
-  const borderColor = hasError
-    ? colors.error
-    : focused
-      ? colors.primary
-      : hasSuccess
-        ? colors.success
-        : colors.surfaceElevated;
 
   const textColor = hasError
     ? colors.error
@@ -121,16 +111,12 @@ const CustomTextInput = ({
   return (
     <View>
       <CustomView
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          borderWidth: 1,
-          borderColor,
-          backgroundColor: colors.surface,
-          borderRadius: 8,
-          marginHorizontal: 8,
-          marginVertical: 12,
-        }}
+        style={[
+          styles.rootContainer,
+          focused && styles.focusedContainer,
+          hasError && styles.errorContainer,
+          hasSuccess && styles.successContainer,
+        ]}
       >
         <Animated.View
           pointerEvents="none"
@@ -223,21 +209,32 @@ const CustomTextInput = ({
   );
 };
 
-const createStyles = (colors: any) =>
-  StyleSheet.create({
-    input: {
-      flex: 1,
-      padding: 16,
-      color: colors.text,
-    },
-    trailing: {
-      justifyContent: "center",
-      padding: 12,
-    },
-    statusIcon: {
-      alignSelf: "center",
-      marginHorizontal: 4,
-    },
-  });
+const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
+  rootContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    margin: spacing.md,
+  },
+  errorContainer: { borderColor: colors.error },
+  successContainer: { borderColor: colors.success },
+  focusedContainer: { borderColor: colors.primary },
+  input: {
+    flex: 1,
+    padding: spacing.lg,
+    color: colors.text,
+  },
+  trailing: {
+    justifyContent: "center",
+    padding: spacing.md,
+  },
+  statusIcon: {
+    alignSelf: "center",
+    marginHorizontal: spacing.xs,
+  },
+}));
 
 export default CustomTextInput;
