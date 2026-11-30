@@ -256,6 +256,11 @@ const useRoutinesData = () => {
     [activeModalState, removeActiveSubjectInfo, upsertActiveSubjectInfo],
   );
 
+  const selectedTeacherId =
+    activeModalState.type === "assign"
+      ? assignmentBySubjectIdMap.get(activeModalState.subject.id)?.teacherId
+      : undefined;
+
   useEffect(() => {
     if (selectedRoutineOption && activeSubjectsInfo.length > maxSubjects) {
       trimActiveSubjectsInfo(maxSubjects);
@@ -280,6 +285,7 @@ const useRoutinesData = () => {
     upsertActiveSubjectInfo,
     removeActiveSubjectInfo,
     onTeacherSelect,
+    selectedTeacherId,
   };
 };
 

@@ -18,6 +18,15 @@ import { memo, useCallback } from "react";
 import { FlatList, ListRenderItem, StatusBar, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
+const LIST_PROPS = {
+  windowSize: 5,
+  removeClippedSubviews: true,
+  initialNumToRender: 10,
+  maxToRenderPerBatch: 5,
+} as const;
+
+const BUTTON_PROPERTIES = { clearable: true, cancelable: true } as const;
+
 const EmptyRoutineComponent = memo(function EmptyRoutineComponent() {
   return (
     <CustomText style={styles.emptyRoutineText} type="text">
@@ -38,6 +47,7 @@ const Routines = () => {
     closeModal,
     approvedProfiles,
     onTeacherSelect,
+    selectedTeacherId,
   } = useRoutinesData();
 
   // TODO: Change this to render using the actual subject index and display an error if the user tries to set user to a subject which isn't in the max subjects range. This is to be done when actually using draggable flatlist.
@@ -98,11 +108,6 @@ const Routines = () => {
     [renderSubjectCard],
   );
 
-  const selectedTeacherId =
-    activeModalState.type === "assign"
-      ? assignmentBySubjectIdMap.get(activeModalState.subject.id)?.teacherId
-      : undefined;
-
   const renderUserOption = useCallback<ListRenderItem<LocalProfilesData>>(
     ({ item }) => (
       <TeacherSelectionCard
@@ -150,14 +155,8 @@ const Routines = () => {
         setModalVisible={(visible) => {
           if (!visible) closeModal();
         }}
-        listProps={{
-          windowSize: 5,
-          removeClippedSubviews: true,
-          initialNumToRender: 10,
-          maxToRenderPerBatch: 5,
-          extraData: selectedTeacherId,
-        }}
-        buttonProperties={{ clearable: true, cancelable: true }}
+        listProps={{ ...LIST_PROPS, extraData: selectedTeacherId }}
+        buttonProperties={BUTTON_PROPERTIES}
         getId={(profile) => profile.id}
         getLabel={(profile) => profile.fullName}
         renderOption={renderUserOption}
