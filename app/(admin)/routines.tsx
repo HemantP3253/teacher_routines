@@ -14,7 +14,7 @@ import useRoutinesData from "@/hooks/useRoutinesData";
 import { CurriculumSubject } from "@/types/academic";
 import { LocalProfilesData } from "@/types/localDbTypes";
 import { RoutineListItem } from "@/types/routines";
-import { memo, useCallback } from "react";
+import { memo, useCallback, useMemo } from "react";
 import { FlatList, ListRenderItem, StatusBar, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
@@ -49,6 +49,11 @@ const Routines = () => {
     onTeacherSelect,
     selectedTeacherId,
   } = useRoutinesData();
+
+  const modalListProps = useMemo(
+    () => ({ ...LIST_PROPS, extraData: selectedTeacherId }),
+    [selectedTeacherId],
+  );
 
   // TODO: Change this to render using the actual subject index and display an error if the user tries to set user to a subject which isn't in the max subjects range. This is to be done when actually using draggable flatlist.
   const renderSubjectCard = useCallback(
@@ -155,7 +160,7 @@ const Routines = () => {
         setModalVisible={(visible) => {
           if (!visible) closeModal();
         }}
-        listProps={{ ...LIST_PROPS, extraData: selectedTeacherId }}
+        listProps={modalListProps}
         buttonProperties={BUTTON_PROPERTIES}
         getId={(profile) => profile.id}
         getLabel={(profile) => profile.fullName}
