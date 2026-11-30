@@ -186,7 +186,7 @@ const styles = StyleSheet.create(({ colors, spacing, radius }) => ({
     paddingHorizontal: spacing.md,
     marginBottom: spacing.xs,
   },
-  electiveSubjects: { paddingLeft: spacing.md, gap: spacing.sm },
+  electiveSubjects: { paddingLeft: spacing.lg, gap: spacing.sm },
   listContainer: { gap: spacing.sm, padding: spacing.sm },
   subjectList: {
     flex: 1,
