@@ -25,17 +25,6 @@ const RoutineOptionSelector = () => {
     "Friday",
   ]);
 
-  // let routineOptions2: {
-  //   id: number;
-  //   label: string;
-  //   startTime: string;
-  //   endTime: string;
-  //   breakStartTime?: string | undefined;
-  //   breakEndTime?: string | undefined;
-  //   periodDuration: number;
-  //   activeDays: Days[];
-  // }[];
-
   const selectedRoutineOption = useRoutineStore(
     (state) => state.selectedRoutineOption,
   );
