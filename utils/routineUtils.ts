@@ -28,8 +28,8 @@ export const doesRoutineCollide = ({
   time1,
   time2,
 }: {
-  time1: { startTime: string; duration: string };
-  time2: { startTime: string; duration: string };
+  time1: { startTime: string; duration: number };
+  time2: { startTime: string; duration: number };
 }) => {
   const duration1 = Number(time1.duration);
   const duration2 = Number(time2.duration);
