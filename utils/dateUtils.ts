@@ -27,7 +27,7 @@ export const calculateFullPeriodTime = (
 
 export const changeTimeMode = (
   time: string,
-  targetMode?: "12-hour" | "24-hour" | "change",
+  targetMode?: TimeDisplayMode | "change",
   showSeconds: boolean = false,
 ) => {
   if (!time) return "";
