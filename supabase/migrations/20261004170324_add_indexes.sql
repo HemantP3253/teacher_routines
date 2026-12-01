@@ -35,7 +35,7 @@ on public.routines(
 create index routines_teacher_schedule_idx
 on public.routines(
   teacher_id,
-  start_time,
-  end_time
+  start_minutes,
+  end_minutes
 )
 where deleted_at is null;
