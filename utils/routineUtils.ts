@@ -52,12 +52,22 @@ export const getValidTeachingSlots = (
 ) => {
   if (!routineOption || routineOption.periodDuration <= 0) return [];
 
-  const startMinutes = routineOption.startMinutes;
-  const endMinutes = routineOption.endMinutes;
-  const defaultDuration = routineOption.periodDuration;
+  const {
+    startMinutes,
+    endMinutes,
+    periodDuration: defaultDuration,
+  } = routineOption;
 
-  let breakStartMinutes = routineOption.breakStartMinutes ?? -1;
-  let breakEndMinutes = routineOption.breakEndMinutes ?? -1;
+  if (endMinutes <= startMinutes) return [];
+
+  const hasValidBreak =
+    routineOption.breakStartMinutes != null &&
+    routineOption.breakEndMinutes != null &&
+    routineOption.breakStartMinutes >= 0 &&
+    routineOption.breakEndMinutes > routineOption.breakStartMinutes;
+
+  const breakStart = hasValidBreak ? routineOption.breakStartMinutes! : -1;
+  const breakEnd = hasValidBreak ? routineOption.breakEndMinutes! : -1;
 
   const validSlots: { start: number; end: number; duration: number }[] = [];
   let currentMin = startMinutes;
@@ -65,19 +75,19 @@ export const getValidTeachingSlots = (
 
   while (currentMin < endMinutes) {
     const currentDuration = customDuration[subjectIndex] ?? defaultDuration;
+    if (currentDuration <= 0) break;
+
     const slotStart = currentMin;
-    const slotEnd = currentMin + currentDuration;
+    const slotEnd = slotStart + currentDuration;
 
     if (slotEnd > endMinutes) break;
 
-    const overlapBreak =
-      breakStartMinutes !== -1 &&
-      breakEndMinutes !== -1 &&
-      slotStart < breakEndMinutes &&
-      slotEnd > breakStartMinutes;
+    const overlapsBreak =
+      hasValidBreak && slotStart < breakEnd && slotEnd > breakStart;
 
-    if (overlapBreak) {
-      currentMin = breakEndMinutes;
+    if (overlapsBreak) {
+      if (breakEnd <= currentMin) break;
+      currentMin = breakEnd;
       continue;
     }
 
@@ -86,9 +96,11 @@ export const getValidTeachingSlots = (
       end: slotEnd,
       duration: currentDuration,
     });
+
     currentMin = slotEnd;
     subjectIndex++;
   }
+  console.log(validSlots);
 
   return validSlots;
 };
