@@ -47,10 +47,10 @@ export interface RoutineMetadata {
 export interface RoutineOption {
   id: number;
   label: string;
-  startTime: string;
-  endTime: string;
-  breakStartTime?: string;
-  breakEndTime?: string;
+  startMinutes: number;
+  endMinutes: number;
+  breakStartMinutes?: number;
+  breakEndMinutes?: number;
   periodDuration: number;
   activeDays: Days[];
 }
