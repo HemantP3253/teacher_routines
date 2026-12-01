@@ -1,11 +1,31 @@
 type TimeDisplayMode = "12-hour" | "24-hour";
 
+type CalculatePeriodRoutineParams =
+  | {
+      startMinutes: number;
+      minutesToAdd: number;
+      endMinutes?: never;
+      mode?: TimeDisplayMode;
+    }
+  | {
+      startMinutes: number;
+      minutesToAdd?: never;
+      endMinutes: number;
+      mode?: TimeDisplayMode;
+    };
+
 export const calculateFullPeriodTime = (
-  startTime: number,
-  minutesToAdd: number,
-) => {
-  const start = minutesToHours(startTime, "12-hour");
-  const end = minutesToHours(startTime + minutesToAdd, "12-hour");
+  params: CalculatePeriodRoutineParams,
+): string => {
+  const mode = params.mode ?? "12-hour";
+  const start = minutesToHours(params.startMinutes, mode);
+
+  const resolvedEndMinutes =
+    params.endMinutes !== undefined
+      ? params.endMinutes
+      : params.startMinutes + params.minutesToAdd;
+
+  const end = minutesToHours(resolvedEndMinutes, mode);
 
   return `${start} - ${end}`;
 };
