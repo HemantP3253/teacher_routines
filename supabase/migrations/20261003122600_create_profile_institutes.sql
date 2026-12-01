@@ -32,6 +32,7 @@ create table public.profile_institutes (
     
   -- Allowed department/ faculty/ stream for department_admins
   allowed_units text[],
+  allowed_programs text[],
   
   -- Reviewer admin's id
   reviewed_by uuid
@@ -55,11 +56,13 @@ create table public.profile_institutes (
       role = 'department_admin'
       and allowed_units is not null
       and cardinality(allowed_units) > 0
+      and (allowed_programs is null or cardinality(allowed_programs) > 0)
     )
     or
     (
       role <> 'department_admin'
       and allowed_units is null
+      and allowed_programs is null
     )
   )
 );
