@@ -5,6 +5,7 @@ import {
   RoutineListItem,
   RoutineMetadata,
   RoutineOption,
+  SlotInfo,
 } from "@/types/routines";
 import { randomUUID } from "expo-crypto";
 import { changeTimeMode, hoursToMinutes, minutesToHours } from "./dateUtils";
@@ -24,14 +25,9 @@ interface RangeToSubjectTimeProps {
   customDuration?: Record<number, number>;
 }
 
-type RoutineTime = {
-  startMinutes: number;
-  endMinutes: number;
-};
-
 interface DoesRoutineCollideParams {
-  source: RoutineTime;
-  checkAgainst: RoutineTime;
+  source: SlotInfo;
+  checkAgainst: SlotInfo;
 }
 
 export const doesRoutineCollide = ({
