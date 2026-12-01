@@ -16,11 +16,11 @@ export function mapRoutineData(
       id: remoteItem.id,
       batch_and_section: remoteItem.batch_and_section ?? "",
       days: remoteItem.days ? JSON.stringify(remoteItem.days) : "[]",
-      end_time: remoteItem.end_time ?? "",
+      end_minutes: remoteItem.end_minutes ?? 0,
       institute_id: remoteItem.institute_id ?? "",
       program_id: remoteItem.program_id ?? null,
       academic_level_id: remoteItem.academic_level_id ?? null,
-      start_time: remoteItem.start_time ?? "",
+      start_minutes: remoteItem.start_minutes ?? 0,
       stream_id: remoteItem.stream_id ?? null,
       subject_id: remoteItem.subject_id ?? "",
       teacher_id: remoteItem.teacher_id ?? "",
@@ -39,11 +39,11 @@ export function mapRoutineData(
 
   target.batchAndSection = remoteItem.batch_and_section ?? "";
   target.days = remoteItem.days;
-  target.endTime = remoteItem.end_time ?? "";
+  target.endMinutes = remoteItem.end_minutes ?? 0;
   target.instituteId = remoteItem.institute_id ?? "";
   target.programId = remoteItem.program_id ?? null;
   target.academicLevelId = remoteItem.academic_level_id ?? null;
-  target.startTime = remoteItem.start_time ?? "";
+  target.startMinutes = remoteItem.start_minutes ?? 0;
   target.streamId = remoteItem.stream_id ?? null;
   target.subjectId = remoteItem.subject_id ?? "";
   target.teacherId = remoteItem.teacher_id ?? "";

@@ -57,11 +57,11 @@ export interface RawRoutineSyncRecord {
   created_at: number;
   days: string;
   deleted_at: number | null;
-  end_time: string;
+  end_minutes: number;
   institute_id: string;
   program_id: string | null;
   academic_level_id: string;
-  start_time: string;
+  start_minutes: number;
   stream_id: string | null;
   subject_id: string;
   teacher_id: string;

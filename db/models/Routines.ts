@@ -15,12 +15,12 @@ export default class Routines extends Model {
 
   @text("batch_and_section") batchAndSection!: string;
   @json("days", sanitizeArray) days!: string[];
-  @text("end_time") endTime!: string;
+  @text("end_minutes") endMinutes!: number;
   @text("institute_id") instituteId!: string;
   @text("program_id") programId?: string | null;
   @text("branch_id") branchId?: string | null;
   @text("academic_level_id") academicLevelId!: string;
-  @text("start_time") startTime!: string;
+  @text("start_minutes") startMinutes!: number;
   @text("stream_id") streamId?: string | null;
   @text("subject_id") subjectId!: string;
   @text("syllabus_id") syllabusId?: string | null;
