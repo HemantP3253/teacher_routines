@@ -24,30 +24,30 @@ interface RangeToSubjectTimeProps {
   customDuration?: Record<number, number>;
 }
 
+type RoutineTime = {
+  startMinutes: number;
+  endMinutes: number;
+};
+
+interface DoesRoutineCollideParams {
+  source: RoutineTime;
+  checkAgainst: RoutineTime;
+}
+
 export const doesRoutineCollide = ({
-  time1,
-  time2,
-}: {
-  time1: { startTime: string; duration: number };
-  time2: { startTime: string; duration: number };
-}) => {
-  const duration1 = Number(time1.duration);
-  const duration2 = Number(time2.duration);
-
-  const minutes1 = hoursToMinutes(changeTimeMode(time1.startTime));
-  const minutes2 = hoursToMinutes(changeTimeMode(time2.startTime));
-
-  const end1 = minutes1 + duration1;
-  const end2 = minutes2 + duration2;
-
-  const routine2EndsBeforeRoutine1Starts = end2 <= minutes1;
-  const routine1EndsBeforeRoutine2Starts = end1 <= minutes2;
-
-  if (routine2EndsBeforeRoutine1Starts || routine1EndsBeforeRoutine2Starts) {
+  source,
+  checkAgainst,
+}: DoesRoutineCollideParams) => {
+  if (
+    source.endMinutes <= source.startMinutes ||
+    checkAgainst.endMinutes <= checkAgainst.startMinutes
+  )
     return false;
-  }
 
-  return true;
+  return (
+    source.startMinutes < checkAgainst.endMinutes &&
+    source.endMinutes > checkAgainst.startMinutes
+  );
 };
 
 export const getValidTeachingSlots = (
