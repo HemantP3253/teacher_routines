@@ -190,7 +190,7 @@ const useRoutinesData = () => {
     ],
   );
 
-  const checkRoutineCollision = useCallback(
+  const checkStateRoutineCollision = useCallback(
     (
       teacherId: string,
       targetSubjectId: string,
@@ -302,7 +302,7 @@ const useRoutinesData = () => {
     approvedProfiles,
     onTeacherSelect,
     selectedTeacherId,
-    checkRoutineCollision,
+    checkStateRoutineCollision,
   };
 };
 
