@@ -3,8 +3,7 @@ import { useProfileStore } from "@/store/useProfileStore";
 import { useRoutineStore } from "@/store/useRoutineStore";
 import { CurriculumSubject } from "@/types/academic";
 import { LocalProfilesData } from "@/types/localDbTypes";
-import { ActiveSubjectInfo, RoutineListItem } from "@/types/routines";
-import { changeTimeMode, minutesToHours } from "@/utils/dateUtils";
+import { ActiveSubjectInfo, RoutineListItem, SlotInfo } from "@/types/routines";
 import {
   doesRoutineCollide,
   getValidTeachingSlots,
@@ -30,11 +29,6 @@ type RoutineCollisionResult = {
 type GetErrorParams = {
   subjectId?: string;
   index?: number;
-};
-
-type SlotInfo = {
-  startTime: string;
-  duration: number;
 };
 
 const useRoutinesData = () => {
@@ -100,8 +94,8 @@ const useRoutinesData = () => {
 
     timeSlots.forEach((slot, idx) => {
       map.set(idx, {
-        startTime: changeTimeMode(minutesToHours(slot.start), "12-hour"),
-        duration: slot.duration,
+        startMinutes: slot.start,
+        endMinutes: slot.end,
       });
     });
     return map;
@@ -207,13 +201,13 @@ const useRoutinesData = () => {
         if (!existingSlot) continue;
 
         const collides = doesRoutineCollide({
-          time1: {
-            startTime: existingSlot.startTime,
-            duration: existingSlot.duration,
+          source: {
+            startMinutes: existingSlot.startMinutes,
+            endMinutes: existingSlot.endMinutes,
           },
-          time2: {
-            startTime: targetSlot.startTime,
-            duration: targetSlot.duration,
+          checkAgainst: {
+            startMinutes: targetSlot.startMinutes,
+            endMinutes: targetSlot.endMinutes,
           },
         });
 
