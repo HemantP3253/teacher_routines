@@ -9,7 +9,7 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 interface SubjectCardProps {
   subject: CurriculumSubject;
   durationInfo?: {
-    startTime: string;
+    startMinutes: number;
     duration: number;
   };
   teacherInfo?: {
@@ -43,7 +43,7 @@ const SubjectCard = ({
             {!durationInfo
               ? "Time not selected"
               : calculateFullPeriodTime(
-                  durationInfo.startTime,
+                  durationInfo.startMinutes,
                   durationInfo.duration,
                 )}
           </CustomText>
