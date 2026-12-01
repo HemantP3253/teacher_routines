@@ -6,6 +6,7 @@ import { LocalProfilesData } from "@/types/localDbTypes";
 import { ActiveSubjectInfo, RoutineListItem } from "@/types/routines";
 import { changeTimeMode, minutesToHours } from "@/utils/dateUtils";
 import {
+  doesRoutineCollide,
   getValidTeachingSlots,
   separateSubjectsByType,
 } from "@/utils/routineUtils";
@@ -20,6 +21,11 @@ type ActiveModalState =
   | { type: "none" }
   | { type: "error"; error: RoutineError }
   | { type: "assign"; subject: CurriculumSubject; index: number };
+
+type RoutineCollisionResult = {
+  conflictingInfo: ActiveSubjectInfo;
+  conflictingSlot: SlotInfo;
+};
 
 type GetErrorParams = {
   subjectId?: string;
@@ -184,6 +190,46 @@ const useRoutinesData = () => {
     ],
   );
 
+  const checkRoutineCollision = useCallback(
+    (
+      teacherId: string,
+      targetSubjectId: string,
+      targetIndex: number,
+    ): RoutineCollisionResult | null => {
+      const targetSlot = slotByIndexMap.get(targetIndex);
+      if (!targetSlot) return null;
+
+      for (const info of activeSubjectsInfo) {
+        if (info.teacherId !== teacherId) continue;
+        if (info.subjectId === targetSubjectId) continue;
+
+        const existingSlot = slotByIndexMap.get(info.index);
+        if (!existingSlot) continue;
+
+        const collides = doesRoutineCollide({
+          time1: {
+            startTime: existingSlot.startTime,
+            duration: existingSlot.duration,
+          },
+          time2: {
+            startTime: targetSlot.startTime,
+            duration: targetSlot.duration,
+          },
+        });
+
+        if (collides) {
+          return {
+            conflictingInfo: info,
+            conflictingSlot: existingSlot,
+          };
+        }
+      }
+
+      return null;
+    },
+    [activeSubjectsInfo, slotByIndexMap],
+  );
+
   const handleTeacherAssignment = useCallback(
     (subjectId: string) => {
       const meta = subjectMetaByIdMap.get(subjectId);
@@ -256,6 +302,7 @@ const useRoutinesData = () => {
     approvedProfiles,
     onTeacherSelect,
     selectedTeacherId,
+    checkRoutineCollision,
   };
 };
 
