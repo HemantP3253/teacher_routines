@@ -31,6 +31,11 @@ export type RoutineListItem =
       subjects: { subject: CurriculumSubject; slotIndex: number }[];
     };
 
+export type SlotInfo = {
+  startMinutes: number;
+  endMinutes: number;
+};
+
 export interface RoutineMetadata {
   unitId: string | null;
   programId: string | null;
