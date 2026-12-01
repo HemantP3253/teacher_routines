@@ -1,5 +1,7 @@
 import { pad } from "./stringUtils";
 
+type TimeDisplayMode = "12-hour" | "24-hour";
+
 export const calculateFullPeriodTime = (
   timeString: string,
   minutesToAdd: number,
@@ -86,12 +88,27 @@ export const hoursToMinutes = (timeString: string) => {
   return hours * 60 + minutes;
 };
 
-export const minutesToHours = (minutes: number) => {
-  const hoursString = Math.floor(minutes / 60)
+export const minutesToHours = (
+  minutes: number,
+  convertToMode: TimeDisplayMode = "12-hour",
+): string => {
+  const normalizedMinutes = ((minutes % 1440) + 1440) % 1440;
+  const mins = (normalizedMinutes % 60).toString().padStart(2, "0");
+
+  if (convertToMode === "24-hour") {
+    const hours24 = Math.floor(normalizedMinutes / 60)
+      .toString()
+      .padStart(2, "0");
+    return `${hours24}:${mins}`;
+  }
+
+  const period = normalizedMinutes >= 720 ? "PM" : "AM";
+  const rawHours12 = Math.floor((normalizedMinutes % 720) / 60);
+  const hours12 = (rawHours12 === 0 ? 12 : rawHours12)
     .toString()
     .padStart(2, "0");
-  const minutesString = (minutes % 60).toString().padStart(2, "0");
-  return `${hoursString}:${minutesString}`;
+
+  return `${hours12}:${mins} ${period}`;
 };
 
 export const dateToFormattedTimeString = (
