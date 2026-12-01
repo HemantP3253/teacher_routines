@@ -30,8 +30,8 @@ create table public.routines (
     on delete cascade,
 
   -- 4. Schedule Window
-  start_time time not null,
-  end_time time not null,
+  start_minutes int4 not null,
+  end_minutes int4 not null,
   days text[] not null,
 
   -- 5. Sync & Audit Metadata
@@ -40,7 +40,9 @@ create table public.routines (
   deleted_at timestamptz,
 
   -- Constraints
-  check (end_time > start_time),
+  check (start_minutes >= 0 and start_minutes < 1440),
+  check (end_minutes > 0 and end_minutes <= 1440),
+  check (end_minutes > start_minutes),
   check (cardinality(days) > 0),
   check (
     days <@ array[
