@@ -10,7 +10,7 @@ interface SubjectCardProps {
   subject: CurriculumSubject;
   durationInfo?: {
     startMinutes: number;
-    duration: number;
+    endMinutes: number;
   };
   teacherInfo?: {
     teacherId: string;
@@ -42,10 +42,10 @@ const SubjectCard = ({
           <CustomText style={styles.timeContainer}>
             {!durationInfo
               ? "Time not selected"
-              : calculateFullPeriodTime(
-                  durationInfo.startMinutes,
-                  durationInfo.duration,
-                )}
+              : calculateFullPeriodTime({
+                  startMinutes: durationInfo.startMinutes,
+                  endMinutes: durationInfo.endMinutes,
+                })}
           </CustomText>
 
           {/*  Subject Name */}
