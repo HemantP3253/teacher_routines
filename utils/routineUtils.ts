@@ -8,7 +8,7 @@ import {
   SlotInfo,
 } from "@/types/routines";
 import { randomUUID } from "expo-crypto";
-import { changeTimeMode, hoursToMinutes, minutesToHours } from "./dateUtils";
+import { changeTimeMode, minutesToHours } from "./dateUtils";
 import { formatElectiveTitle } from "./stringUtils";
 
 interface GenerateRoutinesArrayParams {
@@ -52,25 +52,12 @@ export const getValidTeachingSlots = (
 ) => {
   if (!routineOption || routineOption.periodDuration <= 0) return [];
 
-  const startMinutes = hoursToMinutes(
-    changeTimeMode(routineOption.startTime, "24-hour"),
-  );
-  const endMinutes = hoursToMinutes(
-    changeTimeMode(routineOption.endTime, "24-hour"),
-  );
+  const startMinutes = routineOption.startMinutes;
+  const endMinutes = routineOption.endMinutes;
   const defaultDuration = routineOption.periodDuration;
 
-  let breakStartMinutes = -1;
-  let breakEndMinutes = -1;
-
-  if (routineOption.breakStartTime && routineOption.breakEndTime) {
-    breakStartMinutes = hoursToMinutes(
-      changeTimeMode(routineOption.breakStartTime, "24-hour"),
-    );
-    breakEndMinutes = hoursToMinutes(
-      changeTimeMode(routineOption.breakEndTime, "24-hour"),
-    );
-  }
+  let breakStartMinutes = routineOption.breakStartMinutes ?? -1;
+  let breakEndMinutes = routineOption.breakEndMinutes ?? -1;
 
   const validSlots: { start: number; end: number; duration: number }[] = [];
   let currentMin = startMinutes;
