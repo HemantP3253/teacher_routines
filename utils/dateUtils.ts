@@ -1,26 +1,11 @@
-import { pad } from "./stringUtils";
-
 type TimeDisplayMode = "12-hour" | "24-hour";
 
 export const calculateFullPeriodTime = (
-  timeString: string,
+  startTime: number,
   minutesToAdd: number,
 ) => {
-  const is24Hours = !is12HourTime(timeString);
-
-  const time24 = is24Hours ? timeString : changeTimeMode(timeString, "24-hour");
-
-  const [hours, minutes] = time24.split(":").map(Number);
-
-  const date = new Date();
-  date.setHours(hours, minutes, 0, 0);
-  date.setMinutes(date.getMinutes() + minutesToAdd);
-
-  const start = changeTimeMode(time24, "12-hour");
-  const end = changeTimeMode(
-    `${String(pad(date.getHours()))}:${String(pad(date.getMinutes()))}`,
-    "12-hour",
-  );
+  const start = minutesToHours(startTime, "12-hour");
+  const end = minutesToHours(startTime + minutesToAdd, "12-hour");
 
   return `${start} - ${end}`;
 };
