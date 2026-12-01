@@ -65,11 +65,11 @@ export const prepareRoutineCreations = (
 
         routine.batchAndSection = item.batchAndSection ?? "";
         routine.days = item.days ?? [];
-        routine.endTime = item.endTime ?? "";
+        routine.endMinutes = item.endMinutes ?? 0;
         routine.instituteId = item.instituteId ?? "";
         routine.programId = item.programId ?? null;
         routine.academicLevelId = item.academicLevelId ?? "";
-        routine.startTime = item.startTime ?? "";
+        routine.startMinutes = item.startMinutes ?? 0;
         routine.streamId = item.streamId ?? null;
         routine.subjectId = item.subjectId ?? "";
         routine.syllabusId = item.syllabusId ?? null;
@@ -104,8 +104,9 @@ export const prepareRoutineUpdates = (
           if (item.batchAndSection !== undefined)
             r.batchAndSection = item.batchAndSection;
           if (item.days !== undefined) r.days = item.days;
-          if (item.startTime !== undefined) r.startTime = item.startTime;
-          if (item.endTime !== undefined) r.endTime = item.endTime;
+          if (item.startMinutes !== undefined)
+            r.startMinutes = item.startMinutes;
+          if (item.endMinutes !== undefined) r.endMinutes = item.endMinutes;
           if (item.subjectId !== undefined) r.subjectId = item.subjectId;
           if (item.teacherId !== undefined) r.teacherId = item.teacherId;
           if (item.unitId !== undefined) r.unitId = item.unitId;
