@@ -32,24 +32,24 @@ const INITIAL_ROUTINE_OPTIONS: RoutineOption[] = [
   {
     id: 1,
     label: "Short morning routine",
-    startTime: "06:00 AM",
-    endTime: "10:00 AM",
+    startMinutes: 360, // 06:00 AM
+    endMinutes: 600, // 10:00 AM
     periodDuration: 40,
     activeDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
   },
   {
     id: 2,
     label: "Full morning routine",
-    startTime: "06:00 AM",
-    endTime: "12:00 PM",
+    startMinutes: 360, // 06:00 AM
+    endMinutes: 720, // 12:00 PM
     periodDuration: 60,
     activeDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
   },
   {
     id: 3,
     label: "Day routine",
-    startTime: "11:00 AM",
-    endTime: "04:00 PM",
+    startMinutes: 660, // "11:00 AM",
+    endMinutes: 960, // "04:00 PM",
     periodDuration: 60,
     activeDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
   },
