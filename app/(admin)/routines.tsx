@@ -37,8 +37,6 @@ const EmptyRoutineComponent = memo(function EmptyRoutineComponent() {
 
 const Routines = () => {
   const {
-    assignmentBySubjectIdMap,
-    approvedTeacherMap,
     slotByIndexMap,
     handleTeacherAssignment,
     activeModalState,
@@ -48,6 +46,7 @@ const Routines = () => {
     approvedProfiles,
     onTeacherSelect,
     selectedTeacherId,
+    getTeacherInfo,
   } = useRoutinesData();
 
   const modalListProps = useMemo(
@@ -58,20 +57,11 @@ const Routines = () => {
   // TODO: Change this to render using the actual subject index and display an error if the user tries to set user to a subject which isn't in the max subjects range. This is to be done when actually using draggable flatlist.
   const renderSubjectCard = useCallback(
     ({ item, index }: { item: CurriculumSubject; index: number }) => {
-      const assignment = assignmentBySubjectIdMap.get(item.id);
-
-      const teacher = assignment?.teacherId
-        ? approvedTeacherMap.get(assignment.teacherId)
-        : undefined;
-
-      const teacherInfo =
-        assignment && teacher
-          ? { teacherId: assignment.teacherId, teacherName: teacher.fullName }
-          : undefined;
+      const teacherInfo = getTeacherInfo(item.id);
 
       const currentTimeSlot = slotByIndexMap.get(index);
       const durationInfo =
-        assignment && currentTimeSlot ? currentTimeSlot : undefined;
+        teacherInfo && currentTimeSlot ? currentTimeSlot : undefined;
 
       return (
         <SubjectCard
@@ -83,12 +73,7 @@ const Routines = () => {
         />
       );
     },
-    [
-      slotByIndexMap,
-      approvedTeacherMap,
-      assignmentBySubjectIdMap,
-      handleTeacherAssignment,
-    ],
+    [slotByIndexMap, handleTeacherAssignment, getTeacherInfo],
   );
 
   const renderSubjectCardRow = useCallback(

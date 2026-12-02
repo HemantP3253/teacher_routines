@@ -273,6 +273,22 @@ const useRoutinesData = () => {
       ? assignmentBySubjectIdMap.get(activeModalState.subject.id)?.teacherId
       : undefined;
 
+  const getTeacherInfo = useCallback(
+    (subjectId: string) => {
+      const assignment = assignmentBySubjectIdMap.get(subjectId);
+      if (!assignment?.teacherId) return undefined;
+
+      const teacher = approvedTeacherMap.get(assignment.teacherId);
+      if (!teacher) return undefined;
+
+      return {
+        teacherId: assignment.teacherId,
+        teacherName: teacher.fullName,
+      };
+    },
+    [approvedTeacherMap, assignmentBySubjectIdMap],
+  );
+
   useEffect(() => {
     if (selectedRoutineOption && activeSubjectsInfo.length > maxSubjects) {
       trimActiveSubjectsInfo(maxSubjects);
@@ -285,8 +301,6 @@ const useRoutinesData = () => {
   ]);
 
   return {
-    assignmentBySubjectIdMap,
-    approvedTeacherMap,
     slotByIndexMap,
     handleTeacherAssignment,
     activeModalState,
@@ -297,6 +311,7 @@ const useRoutinesData = () => {
     onTeacherSelect,
     selectedTeacherId,
     checkStateRoutineCollision,
+    getTeacherInfo,
   };
 };
 
