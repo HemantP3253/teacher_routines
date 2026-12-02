@@ -186,7 +186,7 @@ const useRoutinesData = () => {
 
   const checkStateRoutineCollision = useCallback(
     (
-      teacherId: string,
+      teacherId: string | undefined,
       targetSubjectId: string,
       targetIndex: number,
     ): RoutineCollisionResult | null => {
@@ -225,17 +225,17 @@ const useRoutinesData = () => {
   );
 
   const handleTeacherAssignment = useCallback(
-    (subjectId: string) => {
+    (subjectId: string, teacherId?: string) => {
       const meta = subjectMetaByIdMap.get(subjectId);
       if (!meta) return;
 
       const { subject, index } = meta;
 
-      const error = getError({ subjectId: subject.id, index });
+      const assignmentError = getError({ subjectId: subject.id, index });
 
       setActiveModalState(
-        error !== null
-          ? { type: "error", error }
+        assignmentError !== null
+          ? { type: "error", error: assignmentError }
           : { type: "assign", subject: subject, index },
       );
     },
@@ -243,7 +243,7 @@ const useRoutinesData = () => {
   );
 
   const onTeacherSelect = useCallback(
-    (profile: LocalProfilesData | null) => {
+    async (profile: LocalProfilesData | null) => {
       if (activeModalState.type !== "assign") {
         return;
       }
