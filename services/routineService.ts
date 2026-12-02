@@ -1,5 +1,7 @@
 import { database } from "@/db";
 import { LocalRoutinesData } from "@/types/localDbTypes";
+import { SlotInfo } from "@/types/routines";
+import { doesRoutineCollide } from "@/utils/routineUtils";
 import { Q } from "@nozbe/watermelondb";
 import { Observable } from "@nozbe/watermelondb/utils/rx";
 import { randomUUID } from "expo-crypto";
@@ -154,4 +156,37 @@ export const saveRoutinesByBatch = async (
 
     await database.batch(...deletions, ...creations, ...updates);
   });
+};
+
+export const checkDBRoutineCollision = async (
+  slotInfo: SlotInfo,
+  teacherId?: string,
+) => {
+  try {
+    const routines = await fetchRoutines({ teacherId });
+
+    for (const routine of routines) {
+      const collision = doesRoutineCollide({
+        source: {
+          startMinutes: slotInfo.startMinutes,
+          endMinutes: slotInfo.endMinutes,
+        },
+        checkAgainst: {
+          startMinutes: routine.startMinutes,
+          endMinutes: routine.endMinutes,
+        },
+      });
+
+      if (collision) {
+        return { collision: true, collidingRoutine: routine };
+      }
+    }
+
+    return { collision: false, collidingRoutine: null };
+  } catch (error) {
+    throw new Error(
+      "Unknown error occurred while checking for routine collision.",
+      { cause: error },
+    );
+  }
 };
