@@ -11,7 +11,6 @@ import {
   ModalMenu,
 } from "@/components/ui";
 import useRoutinesData from "@/hooks/useRoutinesData";
-import { CurriculumSubject } from "@/types/academic";
 import { LocalProfilesData } from "@/types/localDbTypes";
 import { RoutineListItem } from "@/types/routines";
 import { memo, useCallback, useMemo } from "react";
@@ -55,31 +54,21 @@ const Routines = () => {
   );
 
   // TODO: Change this to render using the actual subject index and display an error if the user tries to set user to a subject which isn't in the max subjects range. This is to be done when actually using draggable flatlist.
-  const renderSubjectCard = useCallback(
-    ({ item, index }: { item: CurriculumSubject; index: number }) => {
-      const teacherInfo = getTeacherInfo(item.id);
-
-      const currentTimeSlot = slotByIndexMap.get(index);
-      const durationInfo =
-        teacherInfo && currentTimeSlot ? currentTimeSlot : undefined;
-
-      return (
-        <SubjectCard
-          key={item.id}
-          subject={item}
-          durationInfo={durationInfo}
-          teacherInfo={teacherInfo}
-          onAssignmentIconPress={handleTeacherAssignment}
-        />
-      );
-    },
-    [slotByIndexMap, handleTeacherAssignment, getTeacherInfo],
-  );
-
   const renderSubjectCardRow = useCallback(
-    ({ item }: { item: RoutineListItem }) => {
+    ({ item, index }: { item: RoutineListItem; index: number }) => {
       if (item.type === "required") {
-        return renderSubjectCard({ item: item.subject, index: item.slotIndex });
+        const teacherInfo = getTeacherInfo(item.subject.id);
+        const durationInfo = teacherInfo && slotByIndexMap.get(index);
+
+        return (
+          <SubjectCard
+            key={item.id}
+            subject={item.subject}
+            durationInfo={durationInfo}
+            teacherInfo={teacherInfo}
+            onAssignmentIconPress={handleTeacherAssignment}
+          />
+        );
       }
 
       return (
@@ -88,14 +77,25 @@ const Routines = () => {
             {item.title}
           </CustomText>
           <View style={styles.electiveSubjects}>
-            {item.subjects.map(({ subject, slotIndex }) =>
-              renderSubjectCard({ item: subject, index: slotIndex }),
-            )}
+            {item.subjects.map(({ subject }) => {
+              const teacherInfo = getTeacherInfo(subject.id);
+              const durationInfo = teacherInfo && slotByIndexMap.get(index);
+
+              return (
+                <SubjectCard
+                  key={subject.id}
+                  subject={subject}
+                  durationInfo={durationInfo}
+                  teacherInfo={teacherInfo}
+                  onAssignmentIconPress={handleTeacherAssignment}
+                />
+              );
+            })}
           </View>
         </View>
       );
     },
-    [renderSubjectCard],
+    [handleTeacherAssignment, slotByIndexMap, getTeacherInfo],
   );
 
   const renderUserOption = useCallback<ListRenderItem<LocalProfilesData>>(
